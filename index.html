@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>LoveMatch</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/jpg" href="incone.jpg">
+    <!-- Fonte Google Poppins para um visual mais moderno -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Ícones Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Tela Splash -->
+        <div id="screen-splash" class="screen active" style="z-index: 100; display: flex; justify-content: center; align-items: center;">
+            <div class="content-wrapper center-aligned">
+                 <div class="app-icon-large btn-pulse">
+                        <img src="incone.jpg" alt="Logo">
+                 </div>
+                 <h1>LoveMatch</h1>
+            </div>
+        </div>
+
+        <!-- Tela Inicial -->
+        <div id="screen-welcome" class="screen">
+            <div class="welcome-bg"></div>
+            <div class="content-wrapper bottom-aligned">
+                <div class="logo-area">
+                    <div class="app-icon-large">
+                        <img src="incone.jpg" alt="Logo">
+                    </div>
+                    <h1>LoveMatch</h1>
+                    <p class="subtitle">Encontros reais, conexões reais.</p>
+                </div>
+                
+                <div class="action-buttons">
+                    <p class="terms-text">Ao tocar em "Criar conta", você concorda com nossos Termos e Política de Privacidade.</p>
+                    <button id="btn-start-register" class="btn-primary btn-pulse">CRIAR UMA CONTA</button>
+                    <button id="btn-go-login" class="btn-text">ENTRAR</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tela de Cadastro (Multi-steps) -->
+        <div id="screen-register" class="screen">
+            <header class="app-header">
+                <button id="btn-back-register" class="icon-btn"><span class="material-icons-round">arrow_back_ios</span></button>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="reg-progress"></div>
+                </div>
+            </header>
+            
+            <div class="scroll-content">
+                <!-- Step 1: Nome -->
+                <div id="register-step-1" class="register-step active">
+                    <h2 class="step-title">Qual é o seu nome?</h2>
+                    <div class="input-group">
+                        <input type="text" id="reg-name" required placeholder=" " autocomplete="off">
+                        <label for="reg-name">Nome</label>
+                    </div>
+                    <p class="input-hint">É assim que vai aparecer no seu perfil.</p>
+                    <button type="button" class="btn-primary next-step floating-bottom" data-next="2">CONTINUAR</button>
+                </div>
+
+                <!-- Step 2: Email -->
+                <div id="register-step-2" class="register-step">
+                    <h2 class="step-title">Qual é o seu email?</h2>
+                    <div class="input-group">
+                        <input type="email" id="reg-email" required placeholder=" " autocomplete="email">
+                        <label for="reg-email">Email</label>
+                    </div>
+                    <p class="input-hint">Não enviaremos spam.</p>
+                    <button type="button" class="btn-primary next-step floating-bottom" data-next="3">CONTINUAR</button>
+                </div>
+
+                <!-- Step 3: Idade -->
+                <div id="register-step-3" class="register-step">
+                    <h2 class="step-title">Qual a sua idade?</h2>
+                    <div class="input-group">
+                        <input type="number" id="reg-age" required placeholder=" " pattern="\d*">
+                        <label for="reg-age">Idade</label>
+                    </div>
+                    <button type="button" class="btn-primary next-step floating-bottom" data-next="4">CONTINUAR</button>
+                </div>
+
+                <!-- Step 4: Localização e Altura -->
+                <div id="register-step-4" class="register-step">
+                    <div class="step-header-actions">
+                        <h2 class="step-title">Mais sobre você</h2>
+                        <button type="button" class="btn-text skip-step" data-next="5">Pular</button>
+                    </div>
+                    
+                    <div class="input-group">
+                        <input type="text" id="reg-location" placeholder=" " autocomplete="off">
+                        <label for="reg-location">Cidade / Estado (Opcional)</label>
+                    </div>
+                    <div class="input-group" style="margin-top: 20px;">
+                        <input type="number" id="reg-height" placeholder=" " pattern="\d*">
+                        <label for="reg-height">Altura em cm (Opcional)</label>
+                    </div>
+                    <button type="button" class="btn-primary next-step floating-bottom" data-next="5">CONTINUAR</button>
+                </div>
+
+                <!-- Step 5: Gênero -->
+                <div id="register-step-5" class="register-step">
+                    <h2 class="step-title">Você é...</h2>
+                    <div class="selection-grid single-select" id="gender-selection">
+                        <div class="selection-card" data-value="male">
+                            <span class="material-icons-round">male</span>
+                            <span>Homem</span>
+                        </div>
+                        <div class="selection-card" data-value="female">
+                            <span class="material-icons-round">female</span>
+                            <span>Mulher</span>
+                        </div>
+                        <div class="selection-card" data-value="other">
+                            <span class="material-icons-round">face</span>
+                            <span>Outro</span>
+                        </div>
+                    </div>
+                    <input type="hidden" id="reg-gender">
+                    <button type="button" class="btn-primary next-step floating-bottom" data-next="6">CONTINUAR</button>
+                </div>
+
+                <!-- Step 6: Interesse -->
+                <div id="register-step-6" class="register-step">
+                    <h2 class="step-title">O que procura?</h2>
+                    <p class="step-subtitle">Você pode mudar isso depois.</p>
+                    <div class="selection-list single-select" id="looking-for-selection">
+                        <div class="list-option" data-value="relationship">
+                            <div class="option-icon">💘</div>
+                            <div class="option-text">
+                                <strong>Relacionamento sério</strong>
+                                <span>Quero encontrar um parceiro para a vida.</span>
+                            </div>
+                        </div>
+                        <div class="list-option" data-value="friendship">
+                            <div class="option-icon">👋</div>
+                            <div class="option-text">
+                                <strong>Novas amizades</strong>
+                                <span>Quero conhecer gente nova e legal.</span>
+                            </div>
+                        </div>
+                        <div class="list-option" data-value="chat">
+                            <div class="option-icon">🥂</div>
+                            <div class="option-text">
+                                <strong>Algo casual</strong>
+                                <span>Sem pressão, vamos ver no que dá.</span>
+                            </div>
+                        </div>
+                    </div>
+                    <input type="hidden" id="reg-looking-for">
+                    <button type="button" class="btn-primary next-step floating-bottom" data-next="7">CONTINUAR</button>
+                </div>
+
+                <!-- Step 7: Bio -->
+                <div id="register-step-7" class="register-step">
+                    <div class="step-header-actions">
+                        <h2 class="step-title">Sobre você</h2>
+                        <button type="button" class="btn-text skip-step" data-next="8">Pular</button>
+                    </div>
+                    <p class="step-subtitle">Escreva uma breve biografia para o seu perfil.</p>
+                    <div class="input-group">
+                        <textarea id="reg-bio" rows="4" placeholder=" " style="width: 100%; padding: 15px; border: 2px solid var(--border-color); border-radius: var(--radius-m); resize: none; font-family: inherit; font-size: 1rem; outline: none; transition: border-color 0.3s; background: var(--input-bg);"></textarea>
+                        <label for="reg-bio" style="background: transparent;">Bio (Opcional)</label>
+                    </div>
+                    <button type="button" class="btn-primary next-step floating-bottom" data-next="8">CONTINUAR</button>
+                </div>
+
+                <!-- Step 8: Fotos -->
+                <div id="register-step-8" class="register-step">
+                    <h2 class="step-title">Suas melhores fotos</h2>
+                    <p class="step-subtitle">A primeira foto será a principal do seu perfil.</p>
+                    
+                    <div class="photo-grid">
+                        <div class="photo-slot main-slot" id="photo-slot-1">
+                            <div class="empty-state">
+                                <div class="icon-circle pulse-soft">
+                                    <span class="material-icons-round">add_a_photo</span>
+                                </div>
+                                <span class="slot-label">Adicionar Principal</span>
+                            </div>
+                            <img src="" class="preview-img" style="display:none;">
+                            <div class="edit-overlay" style="display:none;">
+                                <span class="material-icons-round">edit</span>
+                            </div>
+                            <input type="file" id="reg-photo-1" accept="image/*" class="hidden-input" style="display: none;">
+                        </div>
+                        <div class="photo-slot secondary-slot" id="photo-slot-2">
+                             <div class="empty-state">
+                                <span class="material-icons-round">add</span>
+                             </div>
+                        </div>
+                        <div class="photo-slot secondary-slot" id="photo-slot-3">
+                             <div class="empty-state">
+                                <span class="material-icons-round">add</span>
+                             </div>
+                        </div>
+                    </div>
+
+                    <button type="button" id="btn-finish-register" class="btn-primary floating-bottom" disabled>FINALIZAR CADASTRO</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tela de Login -->
+        <div id="screen-login" class="screen">
+            <header class="app-header">
+                <button id="btn-back-login" class="icon-btn"><span class="material-icons-round">arrow_back_ios</span></button>
+                <h2>Entrar</h2>
+            </header>
+            <div class="content-wrapper center-aligned">
+                <div class="login-avatar-area">
+                    <img src="incone.jpg" class="login-app-icon">
+                </div>
+                <h2 class="step-title">Bem-vindo de volta!</h2>
+                
+                <div class="input-group">
+                    <input type="text" id="login-name" required placeholder=" " autocomplete="off">
+                    <label for="login-name">Seu Nome</label>
+                </div>
+                
+                <button id="btn-do-login" class="btn-primary btn-block">ENTRAR</button>
+            </div>
+        </div>
+
+        <!-- Tela de Carregamento (37s) -->
+        <div id="screen-loading" class="screen">
+            <div class="loader-container">
+                <div class="radar-spinner">
+                    <div class="circle"></div>
+                    <div class="circle"></div>
+                    <div class="circle"></div>
+                    <div class="user-photo-loader">
+                        <img id="loader-user-img" src="" alt="">
+                    </div>
+                </div>
+                <h3 class="animate-pulse">Encontrando par perfeito...</h3>
+                <p class="loading-status">Analisando compatibilidade...</p>
+                <div class="timer-badge">
+                    <span class="material-icons-round">timer</span>
+                    <span id="loading-timer">37s</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tela Bloqueada -->
+        <div id="screen-locked" class="screen">
+            <div class="locked-container">
+                <div class="lock-animation">
+                    <span class="material-icons-round lock-icon">lock</span>
+                </div>
+                <h2>Perfil em Análise</h2>
+                <div class="info-card">
+                    <p>Para manter nossa comunidade segura, seu perfil está passando por uma verificação rápida.</p>
+                </div>
+                <div class="unlock-status">
+                    <div class="status-dot"></div>
+                    <span>Desbloqueio em andamento...</span>
+                </div>
+                <p class="wait-message">Você receberá uma notificação assim que concluído.</p>
+            </div>
+        </div>
+
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
